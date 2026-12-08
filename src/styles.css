@@ -85,6 +85,17 @@
   --road-glass: oklch(0.2 0.02 250);
   --road-tire: oklch(0.12 0 0);
   --road-shadow: oklch(0.05 0 0);
+  --road-desert-sand: oklch(0.58 0.09 75);
+  --road-desert-sand-alt: oklch(0.53 0.08 70);
+  --road-desert-sky: oklch(0.48 0.1 235);
+  --road-desert-horizon: oklch(0.72 0.12 75);
+  --road-desert-hill: oklch(0.48 0.08 60);
+  --road-circuit-grass: oklch(0.25 0.04 150);
+  --road-circuit-grass-alt: oklch(0.22 0.035 150);
+  --road-mountain-grass: oklch(0.24 0.045 155);
+  --road-mountain-grass-alt: oklch(0.21 0.04 155);
+  --road-mountain-sky: oklch(0.27 0.055 250);
+  --road-mountain-hill: oklch(0.25 0.035 240);
   --car-0: oklch(0.92 0.005 260);
   --car-1: oklch(0.25 0.005 260);
   --car-2: oklch(0.6 0.005 260);

@@ -551,7 +551,7 @@ export function SettingsScreen() {
       </div>
       <footer className="pt-6 pb-2 text-center">
         <div className="text-[10px] tracking-[0.3em] text-muted-foreground uppercase">Owner of the game</div>
-        <div className="font-display mt-1 text-lg font-bold text-primary text-glow">Saeed Khalfan Salem Alshamsi</div>
+        <div className="font-display mt-1 text-lg font-bold text-primary text-glow">tik:_bu.6</div>
       </footer>
     </div>
   );

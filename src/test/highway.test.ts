@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { brakeForce } from "@/lib/dashboard";
-import { collides, isOffRoad, lateralStep, offRoadDrag, ROAD_HALF, updateTraffic } from "@/lib/highway";
+import { DRIVE_MAPS, collides, driveMap, driftPoints, driftStep, isOffRoad, lateralStep, offRoadDrag, playerVehicle, ROAD_HALF, updateTraffic } from "@/lib/highway";
+import { engineById } from "@/lib/engines";
 
 describe("highway test drive", () => {
   it("steering right moves the car right on a straight bit", () => {
@@ -34,5 +35,34 @@ describe("highway test drive", () => {
     const cars = updateTraffic([], 0, 0.016, () => 0.5);
     expect(cars.length).toBe(7);
     expect(cars.every((c) => c.z > 0)).toBe(true);
+  });
+
+  it("offers four maps and keeps the drift circuit wide and traffic-free", () => {
+    expect(DRIVE_MAPS).toHaveLength(4);
+    expect(driveMap("circuit").roadHalf).toBe(7);
+    expect(driveMap("circuit").traffic).toBe(false);
+    expect(driveMap("mountain").roadHalf).toBe(4.2);
+  });
+
+  it("holding drift increases the slide but cannot move a stopped car", () => {
+    const normal = lateralStep(0, 0.5, 20, 0, 1, "circuit");
+    const sliding = driftStep(0, 0.5, 20, 0, 1, true, "circuit");
+    expect(sliding.x).toBeGreaterThan(normal);
+    expect(sliding.yaw).toBeGreaterThan(0);
+    expect(driftStep(0, 1, 0, 0, 1, true, "circuit")).toEqual({ x: 0, yaw: 0, slipping: false });
+  });
+
+  it("scores only on-road drifting above the minimum speed", () => {
+    expect(driftPoints(20, 1, true, 1, false)).toBe(40);
+    expect(driftPoints(20, 1, true, 1, true)).toBe(0);
+    expect(driftPoints(7, 1, true, 1, false)).toBe(0);
+    expect(driftPoints(20, 1, false, 1, false)).toBe(0);
+  });
+
+  it("matches vehicle shape and size to the selected engine", () => {
+    expect(playerVehicle(engineById("moto")).scale).toBeLessThan(playerVehicle(engineById("v8")).scale);
+    expect(playerVehicle(engineById("truck")).scale).toBeGreaterThan(playerVehicle(engineById("v8")).scale);
+    expect(playerVehicle(engineById("truck")).kind).toBe("truck");
+    expect(playerVehicle(engineById("tb48")).kind).toBe("suv");
   });
 });

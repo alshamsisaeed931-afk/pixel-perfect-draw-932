@@ -4,7 +4,10 @@
 - [ ] 10 more engines incl. Nissan TB48, Toyota V8, Mitsubishi GDI
 - [ ] More tune options + more exhaust types
 - [ ] Deep rumble/roar engine sound (no mosquito whine)
-- [ ] Owner credit "Saeed Khalfan Salem Alshamsi" at bottom of Settings
+- [x] Replace the former owner name everywhere with `tik:_bu.6`
+- [x] Add Drift Circuit, Desert Run, and Mountain Pass maps
+- [x] Add a working hold-to-drift control with slide visuals and drift points
+- [x] Scale and shape the Road vehicle to match the selected engine
 - [ ] Optional 6–10 gear gearbox in Settings
 - [ ] Nitrous boost
 - [ ] Drag race vs multiple NPCs

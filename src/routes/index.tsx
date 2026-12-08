@@ -45,7 +45,7 @@ function LoadingScreen() {
       <img src={loadingArtwork.url} alt="ENGINE SIM ULTRA — Simulate. Tune. Race." className="max-h-[70svh] w-full max-w-5xl object-contain" fetchPriority="high" />
       <div className="mt-6 h-1.5 w-56 max-w-[70%] overflow-hidden rounded-full bg-muted"><div className="loader-bar h-full bg-primary glow" /></div>
       <p className="mt-3 font-mono text-xs text-muted-foreground uppercase">Warming up {ENGINES.length} engines…</p>
-      <p className="mt-6 px-4 text-center text-[10px] text-muted-foreground uppercase">By Saeed Khalfan Salem Alshamsi</p>
+      <p className="mt-6 px-4 text-center text-[10px] text-muted-foreground uppercase">tik:_bu.6</p>
     </div>
   );
 }
