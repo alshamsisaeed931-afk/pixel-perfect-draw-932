@@ -22,6 +22,7 @@ export type Database = {
           requester: string
           status: string
         }
+        ComputedFields: never
         Insert: {
           addressee: string
           created_at?: string
@@ -46,6 +47,7 @@ export type Database = {
           name: string | null
           user_id: string | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -68,6 +70,7 @@ export type Database = {
           id: string
           username: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id: string
@@ -92,6 +95,7 @@ export type Database = {
           id: string
           status: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           guest: string
