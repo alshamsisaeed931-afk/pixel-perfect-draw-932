@@ -10,6 +10,7 @@ import { cn } from "@/lib/utils";
 import loadingArtwork from "@/assets/engine-sim-loading.png.asset.json";
 
 export const Route = createFileRoute("/")({
+  staticData: { sitemap: true },
   head: () => ({
     meta: [
       { title: "ENGINE SIM ULTRA — Free Realistic Engine Sound Simulator" },

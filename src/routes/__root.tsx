@@ -74,6 +74,7 @@ function ErrorComponent({ error, reset }: ErrorComponentProps) {
 }
 
 export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()({
+  staticData: { sitemap: false },
   head: () => ({
     meta: [
       { charSet: "utf-8" },
@@ -81,7 +82,8 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { title: "ENGINE SIM ULTRA" },
       { name: "description", content: "Realistic engine sound simulator" },
       { name: "author", content: "tik:_bu.6" },
-            { property: "og:type", content: "website" },
+      { name: "google-site-verification", content: "Pj5rtoBm2aV3NQ_O4L8eoQb6U2WZDvuLvgMUvLcQsP8" },
+      { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
     links: [
