@@ -78,6 +78,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
   head: () => ({
     meta: [
       { charSet: "utf-8" },
+      { title: "ENGINE SIM ULTRA — Realistic Engine Sound Simulator" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
       { name: "author", content: "tik:_bu.6" },
       { name: "google-site-verification", content: "Pj5rtoBm2aV3NQ_O4L8eoQb6U2WZDvuLvgMUvLcQsP8" },
