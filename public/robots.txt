@@ -12,3 +12,5 @@ Allow: /
 
 User-agent: *
 Allow: /
+
+Sitemap: https://engine-sim-ultra.lovable.app/sitemap.xml

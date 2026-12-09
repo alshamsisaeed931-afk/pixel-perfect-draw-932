@@ -14,9 +14,9 @@ export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
       { title: "ENGINE SIM ULTRA — Free Realistic Engine Sound Simulator" },
-      { name: "description", content: `Rev ${ENGINES.length} real engines — V8, V12, Nissan TB48, 2JZ, RB26 — with deep procedural sound, 6–10 speed manual, turbo & nitrous tuning, dyno, highway test drive and online drag racing.` },
+      { name: "description", content: `Realistic engine sound simulator with ${ENGINES.length} procedurally synthesized engines, a 6–10 speed manual gearbox, turbo and nitrous tuning, live dyno, road test drives and drag racing.` },
       { name: "keywords", content: "engine sound simulator, car engine sounds, rev engine online, drag racing game, V8 sound, TB48, 2JZ, nitrous, dyno" },
-      { property: "og:title", content: "ENGINE SIM ULTRA — Rev, tune and drag race real engines" },
+      { property: "og:title", content: "ENGINE SIM ULTRA — Realistic Engine Sound Simulator" },
       { property: "og:description", content: `${ENGINES.length} engines with rumbling realistic sound, nitrous, turbo tuning and online drag races with friends.` },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
@@ -60,7 +60,7 @@ function Index() {
       <div className="carbon min-h-screen pb-24">
         <header className="sticky top-0 z-20 border-b bg-background/85 backdrop-blur">
           <div className="mx-auto flex max-w-5xl items-center justify-between px-4 py-2">
-            <h1 className="font-display text-lg font-bold tracking-[0.15em]">ENGINE SIM <span className="text-primary text-glow">ULTRA</span></h1>
+            <h1 className="font-display text-lg font-bold tracking-[0.15em]">ENGINE SIM <span className="text-primary text-glow">ULTRA</span><span className="sr-only"> — Realistic Engine Sound Simulator</span></h1>
             <button aria-label="Fullscreen" onClick={() => (document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen?.())} className="rounded-md border p-2"><Maximize className="h-4 w-4" /></button>
           </div>
         </header>
