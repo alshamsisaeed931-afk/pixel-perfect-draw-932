@@ -207,7 +207,7 @@ export function TuneScreen() {
             <Row label="Boost pressure" value={forced ? `${t.boost} psi` : "—"}>
               <Slider disabled={!forced} min={2} max={40} step={1} value={[t.boost]} onValueChange={([v]) => setTuning({ boost: v ?? 0 })} />
             </Row>
-            <Row label="Wastegate / blow-off sound"><Seg value={t.wastegate} onChange={(v) => setTuning({ wastegate: v })} options={[{ v: "bov", l: "BOV" }, { v: "flutter", l: "Flutter" }, { v: "off", l: "Off" }]} /></Row>
+            <Row label="Wastegate / blow-off sound"><Seg value={t.wastegate} onChange={(v) => setTuning({ wastegate: v })} options={[{ v: "bov", l: "BOV" }, { v: "flutter", l: "Stututu" }, { v: "off", l: "Off" }]} /></Row>
           </div>
         </Panel>
         <Panel title="Exhaust">

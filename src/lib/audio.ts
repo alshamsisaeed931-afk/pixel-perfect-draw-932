@@ -252,17 +252,44 @@ export class EngineAudio {
 
   blowoff(intensity: number) {
     if (!this.ctx || !this.tuning || this.tuning.wastegate === "off") return;
-    const flutter = this.tuning.wastegate === "flutter";
+    if (this.tuning.wastegate === "flutter") { this.flutter(intensity); return; }
     this.burst(0.8, (src, g, t) => {
-      const f = this.ctx!.createBiquadFilter(); f.type = "bandpass"; f.Q.value = flutter ? 4 : 1.2;
-      f.frequency.setValueAtTime(flutter ? 1400 : 3800, t); f.frequency.exponentialRampToValueAtTime(flutter ? 700 : 1400, t + 0.6);
+      const f = this.ctx!.createBiquadFilter(); f.type = "bandpass"; f.Q.value = 1.2;
+      f.frequency.setValueAtTime(3800, t); f.frequency.exponentialRampToValueAtTime(1400, t + 0.6);
       src.connect(f);
       const peak = Math.min(0.6, 0.15 + intensity * 0.4);
-      if (flutter) {
-        for (let i = 0; i < 12; i++) { const tt = t + i * 0.045; g.gain.setValueAtTime(peak * (1 - i / 12), tt); g.gain.setValueAtTime(0.0001, tt + 0.022); }
-      } else { g.gain.setValueAtTime(peak, t); g.gain.exponentialRampToValueAtTime(0.001, t + 0.55); }
+      g.gain.setValueAtTime(peak, t); g.gain.exponentialRampToValueAtTime(0.001, t + 0.55);
       return f;
     }, this.buses.turbo);
+  }
+
+  /** Compressor surge "stututu": air chopping back through the turbo in fast, slowing pulses. */
+  flutter(intensity: number) {
+    if (!this.ctx) return;
+    const ctx = this.ctx, t0 = ctx.currentTime;
+    const peak = Math.min(0.75, 0.25 + intensity * 0.5);
+    const count = 7 + Math.round(Math.min(1, intensity) * 5);
+    let tt = t0, gap = 0.032;
+    for (let i = 0; i < count; i++) {
+      const amp = peak * Math.pow(1 - i / count, 1.3);
+      const pitch = 900 - i * 35;
+      // airy chirp
+      this.burst(0.06, (src, g, t) => {
+        const f = ctx.createBiquadFilter(); f.type = "bandpass"; f.Q.value = 6;
+        f.frequency.setValueAtTime(pitch * 2.2, tt); f.frequency.exponentialRampToValueAtTime(pitch * 1.2, tt + 0.03);
+        src.connect(f);
+        g.gain.setValueAtTime(0.0001, t); g.gain.setValueAtTime(0.0001, tt);
+        g.gain.linearRampToValueAtTime(amp, tt + 0.004); g.gain.exponentialRampToValueAtTime(0.001, tt + 0.03);
+        return f;
+      }, this.buses.turbo);
+      // tonal flutter body
+      const o = ctx.createOscillator(); o.type = "triangle";
+      o.frequency.setValueAtTime(pitch, tt); o.frequency.exponentialRampToValueAtTime(pitch * 0.6, tt + 0.028);
+      const og = ctx.createGain(); og.gain.setValueAtTime(0.0001, t0); og.gain.setValueAtTime(0.0001, tt);
+      og.gain.linearRampToValueAtTime(amp * 0.45, tt + 0.003); og.gain.exponentialRampToValueAtTime(0.001, tt + 0.028);
+      o.connect(og); og.connect(this.buses.turbo); o.start(t0); o.stop(tt + 0.05);
+      tt += gap; gap *= 1.09;
+    }
   }
 
   starter(dur: number) {
